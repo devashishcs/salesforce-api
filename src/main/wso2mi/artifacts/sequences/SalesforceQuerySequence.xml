@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="SalesforceQuerySequence" onError="CommonErrorSequence" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+    <salesforce.query configKey="SalesforceOAuth2">
+        <q>{${vars.sfQuery}}</q>
+        <queryAll>false</queryAll>
+        <responseVariable>response</responseVariable>
+        <overwriteBody>false</overwriteBody>
+    </salesforce.query>
+    <sequence key="SalesforceStatusCheckSequence"/>
+</sequence>

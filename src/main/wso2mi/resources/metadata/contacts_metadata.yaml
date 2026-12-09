@@ -1,0 +1,10 @@
+---
+key: "contacts-1.0.0"
+name : "contacts"
+displayName : "contacts"
+description: "contacts"
+version: "1.0.0"
+serviceUrl: "https://{MI_HOST}:{MI_PORT}/contacts"
+definitionType: "OAS3"
+securityType: "BASIC"
+mutualSSLEnabled: false

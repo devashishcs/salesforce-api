@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<api context="/contacts" name="contacts" xmlns="http://ws.apache.org/ns/synapse">
+    <resource methods="GET" uri-template="/" faultSequence="CommonErrorSequence">
+        <inSequence>
+            <variable name="sfQuery" type="STRING" value="SELECT FIELDS(ALL) FROM Contact LIMIT 200"/>
+            <sequence key="SalesforceQuerySequence"/>
+            <payloadFactory media-type="json" template-type="default">
+                <format>{"status": "Success","message": "Records retrived Successfully.","data": ${vars.response.payload.records}}</format>
+            </payloadFactory>
+            <respond/>
+        </inSequence>
+    </resource>
+    <resource methods="POST" uri-template="/">
+        <inSequence>
+            <variable name="originalPayload" type="JSON" expression="${payload}" description="Incoming Payload"/>
+            <datamapper config="resources:datamapper/requestStructure/requestStructure.dmc" inputSchema="resources:datamapper/requestStructure/requestStructure_inputSchema.json" outputSchema="resources:datamapper/requestStructure/requestStructure_outputSchema.json" inputType="JSON" outputType="JSON"/>
+            <variable name="sObject" type="STRING" value="Contact"/>
+            <sequence key="SalesforceCreateSequence"/>
+            <property name="HTTP_SC" scope="axis2" type="STRING" expression="${string(vars.response.attributes.statusCode)}"/>
+            <payloadFactory description="Response" media-type="json" template-type="default">
+                <format>{"status": "Success","message": "Contact created successfully.","data": ${vars.response.payload}}</format>
+            </payloadFactory>
+            <respond/>
+        </inSequence>
+        <faultSequence>
+            <sequence key="CommonErrorSequence"/>
+        </faultSequence>
+    </resource>
+</api>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="CommonErrorSequence" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+    <property name="HTTP_SC" scope="axis2" type="STRING" expression="${(exists(vars.response.attributes.statusCode) and (vars.response.attributes.statusCode &gt;= 400)) ? string(vars.response.attributes.statusCode) : '500'}"/>
+    <variable name="errorCode" type="STRING" expression="${exists(vars.response.payload.results[0].errors[0].statusCode) ? vars.response.payload.results[0].errors[0].statusCode : (exists(vars.response.payload[0].errorCode) ? vars.response.payload[0].errorCode : (exists(props.synapse.ERROR_CODE) ? string(props.synapse.ERROR_CODE) : 'INTERNAL_ERROR'))}"/>
+    <variable name="rawErrorMessage" type="STRING" expression="${exists(vars.response.payload.results[0].errors[0].message) ? string(vars.response.payload.results) : (exists(vars.response.payload[0].message) ? vars.response.payload[0].message : (exists(props.synapse.ERROR_MESSAGE) ? props.synapse.ERROR_MESSAGE : 'Internal Server Error'))}"/>
+    <variable name="errorMessage" type="STRING" expression="${replace(replace(replace(replace(vars.rawErrorMessage, '$', ''), '&quot;', '\\&quot;'), '&#13;', ''), '&#10;', ' ')}"/>
+    <log category="ERROR" logMessageID="false" logFullPayload="false">
+        <message>Error occurred: ${vars.errorCode} / ${vars.errorMessage}</message>
+    </log>
+    <payloadFactory media-type="json" template-type="default">
+        <format>{"status": "error", "code": "${vars.errorCode}", "message": "${vars.errorMessage}"}</format>
+    </payloadFactory>
+    <respond/>
+</sequence>

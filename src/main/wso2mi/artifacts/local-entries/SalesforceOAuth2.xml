@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<localEntry key="SalesforceOAuth2" xmlns="http://ws.apache.org/ns/synapse">
+  <salesforce.init>
+    <connectionType>Oauth2</connectionType>
+    <clientId>3MVG9pRzvMkjMb6lDRGjYQbOG0YbyUTKYntvUzBji_jmp4FycD.nZpxWa8mer6s2QUfYvV47nB1cfyH55Drqd</clientId>
+    <clientSecret>199DE83B0485BBD234A5511ECB60AD3BC469D46E162F9AA242812A755EA3D232</clientSecret>
+    <tokenUrl>https://d5j00000bc5xgear-dev-ed.develop.my.salesforce.com/services/oauth2/token</tokenUrl>
+    <instanceUrl>https://d5j00000bc5xgear-dev-ed.develop.my.salesforce.com</instanceUrl>
+    <apiVersion>v64.0</apiVersion>
+    <timeout>300000</timeout>
+    <blocking>false</blocking>
+    <name>SalesforceOAuth2</name>
+  </salesforce.init>
+</localEntry>
