@@ -1,0 +1,11 @@
+schemaVersion: 1.2
+endpoints:
+  - name: contacts
+    displayName: Contacts
+    service:
+      basePath: /contacts
+      port: 8290
+    type: REST
+    networkVisibilities:
+      - Public
+    schemaFilePath: src/main/wso2mi/resources/api-definitions/contacts.yaml
