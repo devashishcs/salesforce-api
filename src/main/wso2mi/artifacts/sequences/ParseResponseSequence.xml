@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="ParseResponseSequence" onError="CommonErrorSequence" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+    <filter xpath="${vars.response.payload.hasErrors == true}">
+        <then>
+            <variable name="successRecords" type="JSON" expression="${vars.response.payload.results[?(@.id)]}"/>
+            <variable name="failedRecords" type="JSON" expression="${vars.response.payload.results[?(@.errors)]}"/>
+            <variable name="totalCount" type="INTEGER" expression="${length(vars.response.payload.results)}"/>
+            <variable name="successCount" type="INTEGER" expression="${length(vars.successRecords)}"/>
+            <variable name="errorCount" type="INTEGER" expression="${length(vars.failedRecords)}"/>
+            <filter xpath="${vars.successCount &gt; 0}">
+                <then>
+                    <variable name="httpStatus" type="STRING" value="207"/>
+                    <variable name="responseStatus" type="STRING" value="Partial Success"/>
+                    <variable name="responseMessage" type="STRING" value="Some contact creations failed."/>
+                </then>
+                <else>
+                    <variable name="httpStatus" type="STRING" value="400"/>
+                    <variable name="responseStatus" type="STRING" value="Error"/>
+                    <variable name="responseMessage" type="STRING" value="All contact creations failed."/>
+                </else>
+            </filter>
+            <property name="HTTP_SC" scope="axis2" type="STRING" expression="${vars.httpStatus}"/>
+            <payloadFactory media-type="json" template-type="default">
+                <format>{"status": "${vars.responseStatus}", "message": "${vars.responseMessage}", "totalCount": ${vars.totalCount}, "successCount": ${vars.successCount}, "errorCount": ${vars.errorCount}, "succeeded": ${vars.successRecords}, "errors": ${vars.failedRecords}}</format>
+            </payloadFactory>
+            <respond/>
+        </then>
+        <else>
+            <variable name="totalCount" type="INTEGER" expression="${length(vars.response.payload.results)}"/>
+            <property name="HTTP_SC" scope="axis2" type="STRING" value="200"/>
+            <payloadFactory media-type="json" template-type="default">
+                <format>{"status": "Success", "message": "Contacts created successfully.", "totalCount": ${vars.totalCount}, "successCount": ${vars.totalCount}, "errorCount": 0, "succeeded": ${vars.response.payload.results}, "errors": []}</format>
+            </payloadFactory>
+            <respond/>
+        </else>
+    </filter>
+</sequence>

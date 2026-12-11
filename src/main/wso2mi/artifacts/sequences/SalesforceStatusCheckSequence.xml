@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sequence name="SalesforceStatusCheckSequence" onError="CommonErrorSequence" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
-    <filter xpath="${vars.response.attributes.statusCode &gt;= 400}">
+    <filter xpath="${(vars.response.attributes.statusCode &gt;= 400) and not(exists(vars.response.payload.hasErrors))}">
         <then>
             <throwError type="SALESFORCE_ERROR" errorMessage="{${exists(vars.response.payload.hasErrors) ? string(vars.response.payload.results) : (exists(vars.response.payload[0].message) ? vars.response.payload[0].message : string(vars.response.payload))}}"/>
         </then>

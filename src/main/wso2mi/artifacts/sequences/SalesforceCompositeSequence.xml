@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="SalesforceCompositeSequence" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+    <salesforce.compositeRequest configKey="SalesforceOAuth2">
+        <responseVariable>response</responseVariable>
+        <overwriteBody>false</overwriteBody>
+        <fieldAndValue>{${payload}}</fieldAndValue>
+    </salesforce.compositeRequest>
+
+    <sequence key="SalesforceStatusCheckSequence"/>
+</sequence>

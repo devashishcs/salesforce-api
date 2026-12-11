@@ -16,11 +16,18 @@
             <datamapper config="resources:datamapper/requestStructure/requestStructure.dmc" inputSchema="resources:datamapper/requestStructure/requestStructure_inputSchema.json" outputSchema="resources:datamapper/requestStructure/requestStructure_outputSchema.json" inputType="JSON" outputType="JSON"/>
             <variable name="sObject" type="STRING" value="Contact"/>
             <sequence key="SalesforceCreateSequence"/>
-            <property name="HTTP_SC" scope="axis2" type="STRING" expression="${string(vars.response.attributes.statusCode)}"/>
-            <payloadFactory description="Response" media-type="json" template-type="default">
-                <format>{"status": "Success","message": "Contact created successfully.","data": ${vars.response.payload}}</format>
-            </payloadFactory>
-            <respond/>
+            <sequence key="ParseResponseSequence"/>
+        </inSequence>
+        <faultSequence>
+            <sequence key="CommonErrorSequence"/>
+        </faultSequence>
+    </resource>
+    <resource methods="POST" uri-template="/composite">
+        <inSequence>
+            <variable name="originalPayload" type="JSON" expression="${payload}" description="Original Payload"/>
+            <datamapper config="resources:datamapper/compositeContactRequest/compositeContactRequest.dmc" inputSchema="resources:datamapper/compositeContactRequest/compositeContactRequest_inputSchema.json" outputSchema="resources:datamapper/compositeContactRequest/compositeContactRequest_outputSchema.json" inputType="JSON" outputType="JSON"/>
+            <sequence key="SalesforceCompositeSequence"/>
+            <sequence key="ParseCompositeResponseSequence"/>
         </inSequence>
         <faultSequence>
             <sequence key="CommonErrorSequence"/>
