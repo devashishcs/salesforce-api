@@ -9,3 +9,29 @@ endpoints:
     networkVisibilities:
       - Public
     schemaFilePath: src/main/wso2mi/resources/api-definitions/contacts.yaml
+configurations:
+  env:
+    - name: sf_client_id
+      valueFrom:
+        configForm:
+          displayName: Salesforce Client ID
+          required: true
+          type: secret
+    - name: sf_client_secret
+      valueFrom:
+        configForm:
+          displayName: Salesforce Client Secret
+          required: true
+          type: secret
+    - name: sf_token_url
+      valueFrom:
+        configForm:
+          displayName: Salesforce Token URL
+          required: true
+          type: string
+    - name: sf_instance_url
+      valueFrom:
+        configForm:
+          displayName: Salesforce Instance URL
+          required: true
+          type: string
