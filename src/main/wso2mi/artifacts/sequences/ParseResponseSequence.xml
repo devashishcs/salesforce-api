@@ -29,7 +29,7 @@
             <variable name="totalCount" type="INTEGER" expression="${length(vars.response.payload.results)}"/>
             <property name="HTTP_SC" scope="axis2" type="STRING" value="200"/>
             <payloadFactory media-type="json" template-type="default">
-                <format>{"status": "Success", "message": "Contacts created successfully.", "totalCount": ${vars.totalCount}, "successCount": ${vars.totalCount}, "errorCount": 0, "succeeded": ${vars.response.payload.results}, "errors": []}</format>
+                <format>{"status": "Success", "message": "Contacts created Successfully.", "totalCount": ${vars.totalCount}, "successCount": ${vars.totalCount}, "errorCount": 0, "succeeded": ${vars.response.payload.results}, "errors": []}</format>
             </payloadFactory>
             <respond/>
         </else>
